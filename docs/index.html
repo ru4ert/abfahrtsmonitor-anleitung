@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiener Linien Monitor – Anleitung</title>
+<meta name="description" content="Einrichtung, Bedienung und Fehlerbehebung für den Wiener Linien Abfahrtsmonitor.">
+<style>
+:root{color-scheme:light dark;--bg:#f3f2ee;--card:#fff;--fg:#1d1c19;--mut:#6d6a62;--line:#dddad1;--acc:#1d1c19;--acct:#ffe04a;--mark:#fff3b0}
+@media(prefers-color-scheme:dark){:root{--bg:#11110f;--card:#1b1a17;--fg:#ecebe5;--mut:#9a968c;--line:#34322c;--acc:#ffd94a;--acct:#1d1c19;--mark:#4a4320}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto}
+header{background:#0d0f0c;color:#ffe04a;border-radius:12px;padding:22px 24px;font-family:ui-monospace,Menlo,Consolas,monospace}
+h1{margin:0;font-size:24px;font-weight:600}
+header p{margin:6px 0 0;font-size:14px;opacity:.75}
+nav{margin-top:14px;padding:16px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+nav ol{margin:0;padding-left:22px;columns:2;column-gap:32px}
+nav li{break-inside:avoid;margin:2px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:14px;padding:6px 24px 22px}
+h2{margin:18px 0 6px;font-size:22px;font-weight:600;scroll-margin-top:12px}
+h3{margin:22px 0 4px;font-size:17px;font-weight:600;scroll-margin-top:12px}
+p{margin:8px 0}
+a{color:inherit}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+code,kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.tip{margin:12px 0;padding:10px 14px;border-radius:8px;background:var(--mark)}
+.tip b{font-weight:600}
+figure{margin:14px 0;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+figure.phone img{width:270px}
+figcaption{margin-top:6px;font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+th{font-weight:600;white-space:nowrap}
+tr:first-child th,tr:first-child td{border-top:0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:600;cursor:pointer}
+details>*:not(summary){margin-left:18px}
+footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
+@media(max-width:560px){nav ol{columns:1}body{font-size:16px}section,nav{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>Wiener Linien Monitor</h1>
+<p>Anleitung &amp; Fehlerbehebung &middot; Firmware 1.0.0</p>
+</header>
+
+<nav aria-label="Inhalt">
+<ol>
+<li><a href="#einrichtung">Erste Einrichtung</a></li>
+<li><a href="#start">Der Startbildschirm</a></li>
+<li><a href="#einstellungen">Einstellungen ändern</a></li>
+<li><a href="#update">Firmware aktualisieren</a></li>
+<li><a href="#not-hotspot">Not-Hotspot</a></li>
+<li><a href="#werkseinstellungen">Werkseinstellungen</a></li>
+<li><a href="#hilfe">Fehlerbehebung</a></li>
+<li><a href="#versionen">Versionen</a></li>
+</ol>
+</nav>
+
+<section>
+<h2 id="einrichtung">1. Erste Einrichtung</h2>
+<p>Du brauchst dein WLAN-Passwort und die RBL-Nummer deiner Haltestelle. Die Einrichtung dauert etwa zwei Minuten und geht am einfachsten mit dem Handy.</p>
+
+<h3>RBL-Nummer heraussuchen</h3>
+<p>Jeder Bahnsteig und jede Fahrtrichtung hat bei den Wiener Linien eine eigene Nummer, die RBL. Such sie auf <a href="https://till.mabe.at/rbl/">till.mabe.at/rbl</a> heraus, bevor du anfängst – während der Einrichtung hat dein Handy kein Internet.</p>
+<figure class="phone"><img src="img/handy-rbl-suche.png" alt="RBL-Suche auf till.mabe.at mit Linie O, Station Bruno-Marek-Allee und der RBL-Nummer 3447" width="603" height="1311" loading="lazy"><figcaption>Linie und Station wählen, die RBL-Nummer steht darunter. (Seite: till.mabe.at)</figcaption></figure>
+
+<h3>Schritt für Schritt</h3>
+<ol>
+<li><b>Monitor einstecken.</b> Auf dem Display steht „WLAN einrichten:“.
+<figure><img src="img/display-wlan-einrichten.jpg" alt="Display mit der Anleitung: WLAN einrichten, Handy ins WLAN Wien Transport, http://192.168.4.1" width="1100" height="623" loading="lazy"></figure></li>
+<li><b>Handy mit dem WLAN „Wien Transport“ verbinden.</b> Es hat kein Passwort. Dass das Handy „kein Internet“ meldet, ist normal.</li>
+<li><b>Die Einrichtungsseite öffnet sich von selbst.</b> Wenn nicht: im Browser <code>http://192.168.4.1</code> eingeben, oder den QR-Code scannen, den das Display nach einer Minute zeigt (Seite 2/2).
+<figure><img src="img/display-qr-code.jpg" alt="Display mit QR-Code und der Adresse http://192.168.4.1" width="1100" height="615" loading="lazy"></figure></li>
+<li><b>WLAN auswählen.</b> Tipp dein WLAN in der Liste an und trag das Passwort ein.</li>
+<li><b>RBL-Nummer eintragen.</b> Alles andere kannst du später ändern.</li>
+<li><b>„Alle Einstellungen speichern“.</b> Der Monitor startet neu und verbindet sich mit deinem WLAN. Der Hotspot verschwindet, dein Handy wechselt zurück in dein WLAN.</li>
+</ol>
+
+<figure class="phone"><img src="img/handy-einrichtung.png" alt="Einrichtungsseite am Handy mit dem Abschnitt WLAN" width="603" height="1311" loading="lazy"><figcaption>Die Einrichtungsseite. Unter dem Namensfeld stehen die WLANs in der Nähe – hier unkenntlich gemacht.</figcaption></figure>
+
+<p>Nach dem Neustart zeigt das Display kurz die Adresse der Einstellungsseite und danach die Abfahrten.</p>
+<figure><img src="img/display-abfahrten.jpg" alt="Display mit zwei Abfahrten der Linie O Richtung Raxstrasse" width="1100" height="643" loading="lazy"><figcaption>Linie, Ziel und Minuten bis zur Abfahrt.</figcaption></figure>
+</section>
+
+<section>
+<h2 id="start">2. Der Startbildschirm</h2>
+<p>Nach dem Einstecken zeigt der Monitor 10 Sekunden lang, unter welcher Adresse du seine Einstellungen findest. Danach kommen die Abfahrten.</p>
+<figure><img src="img/display-startbildschirm.jpg" alt="Startbildschirm mit Einstellungen, der Adresse wienerlinien.local, der IP und dem Countdown" width="1100" height="606" loading="lazy"></figure>
+<ul>
+<li><b>wienerlinien.local</b> – diese Adresse tippst du in den Browser, um die Einstellungen zu öffnen.</li>
+<li><b>IP: 10.0.0.139</b> – führt zur selben Seite. Nimm sie, wenn die erste Adresse nicht aufgeht.</li>
+<li><b>Start in 3 s</b> – so lange dauert es noch bis zu den Abfahrten.</li>
+</ul>
+<p>Bei deinem Monitor stehen dort andere Werte.</p>
+
+<h3>„Noch keine Config!“</h3>
+<p>Es ist noch keine Haltestelle eingetragen. Öffne die angezeigte Adresse und trag sie ein – so lange bleibt der Monitor auf diesem Bildschirm.</p>
+<figure><img src="img/display-keine-config.jpg" alt="Display mit Noch keine Config, der Adresse und dem Hinweis, die Haltestelle zu konfigurieren" width="1100" height="594" loading="lazy"></figure>
+
+<p>Der Monitor startet alle drei Stunden von selbst neu. Der Startbildschirm taucht dann für ein paar Sekunden auf – das ist normal.</p>
+</section>
+
+<section>
+<h2 id="einstellungen">3. Einstellungen ändern</h2>
+<p>Öffne auf einem Gerät im selben WLAN die Adresse vom Startbildschirm, zum Beispiel <code>http://wienerlinien.local</code>. Es ist dieselbe Seite wie bei der Einrichtung.</p>
+<figure class="phone"><img src="img/handy-einstellungen.png" alt="Einstellungsseite im Browser mit den Abschnitten Haltestelle und Anzeige" width="603" height="1311" loading="lazy"></figure>
+<table>
+<tr><th>RBL / Stop-ID</th><td>Nummer des Bahnsteigs, siehe <a href="#einrichtung">Einrichtung</a>.</td></tr>
+<tr><th>Zeilen am Display</th><td>Wie viele Abfahrten gleichzeitig zu sehen sind: 1, 2 oder 3.</td></tr>
+<tr><th>Linienfilter</th><td>Nur diese Linien anzeigen, mit Komma getrennt, z.&nbsp;B. <code>D,2,U2Z</code>. Leer zeigt alle.</td></tr>
+<tr><th>Textfarbe</th><td>Farbe der Schrift am Display.</td></tr>
+<tr><th>Gerätename</th><td>Wird zur Adresse: Aus <code>karlsplatz</code> wird <code>http://karlsplatz.local</code>. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestrich.</td></tr>
+<tr><th>WLAN</th><td>Nur ausfüllen, wenn der Monitor in ein anderes WLAN soll. Für dasselbe WLAN bleibt das Passwortfeld leer.</td></tr>
+</table>
+<p>„Alle Einstellungen speichern“ gilt für die ganze Seite. Der Monitor startet neu, und der Browser kehrt von selbst zur Einstellungsseite zurück – auch wenn du den Namen geändert hast.</p>
+</section>
+
+<section>
+<h2 id="update">4. Firmware aktualisieren</h2>
+<p>Ein Update geht über WLAN, ohne Kabel und ohne den Monitor zu öffnen.</p>
+<ol>
+<li>Auf der Einstellungsseite unter „Firmware-Update“ auf <b>„Neueste Firmware laden“</b> tippen. Die Datei <code>sketch.ino.bin</code> wird heruntergeladen.</li>
+<li>Die Datei bei <b>„Firmware-Datei“</b> auswählen und <b>„Firmware hochladen“</b> drücken.</li>
+<li>Das Display zeigt den Fortschritt. Nach etwa 20 Sekunden startet der Monitor mit der neuen Firmware.</li>
+</ol>
+<p>Deine Einstellungen und das WLAN bleiben erhalten. Welche Version läuft, steht unter „Installiert:“; was sich geändert hat, unter <a href="#versionen">Versionen</a>.</p>
+<div class="tip"><b>Sicherheitsnetz:</b> Kommt eine neue Firmware nach dem Neustart nicht mehr ins WLAN, kehrt der Monitor von selbst zur vorherigen zurück. Bleibt er hängen, einmal aus- und wieder einstecken.</div>
+<figure><img src="img/einstellungen-firmware-update.png" alt="Abschnitt Firmware-Update der Einstellungsseite mit der installierten Version" width="460" height="233" loading="lazy"></figure>
+</section>
+
+<section>
+<h2 id="not-hotspot">5. Not-Hotspot</h2>
+<p>Für den Fall, dass der Monitor im WLAN ist, du die Einstellungsseite aber nicht erreichst. WLAN zurücksetzen.</p>
+<ol>
+<li>Monitor einstecken, warten bis der Startbildschirm erscheint, wieder ausstecken.</li>
+<li>Das noch zweimal wiederholen. Das Display zählt mit: „Kurzstart 2/3“, „Kurzstart 3/3“.</li>
+<li>Jetzt normal einstecken. Der Monitor öffnet den Hotspot „Wien Transport“ für 3 Minuten.</li>
+<li>Mit dem Handy verbinden und ändern, was nötig ist – wie bei der <a href="#einrichtung">ersten Einrichtung</a>.</li>
+</ol>
+<p>Änderst du nichts, startet der Monitor nach 3 Minuten normal mit dem gespeicherten WLAN.</p>
+</section>
+
+<section>
+<h2 id="werkseinstellungen">6. Werkseinstellungen</h2>
+<p>Ganz unten auf der Einstellungsseite: <b>„Auf Werkseinstellungen zurücksetzen“</b>. Das löscht alle Einstellungen und die WLAN-Daten, zum Beispiel bevor du den Monitor weitergibst. Danach öffnet er wieder den Hotspot zur <a href="#einrichtung">Einrichtung</a>.</p>
+<p>Ist die Seite nicht erreichbar, öffne zuerst den <a href="#not-hotspot">Not-Hotspot</a>; dort gibt es dieselbe Funktion.</p>
+</section>
+
+<section>
+<h2 id="hilfe">7. Fehlerbehebung</h2>
+
+<h3>Einrichtung</h3>
+<details>
+<summary>Das Handy ist mit „Wien Transport“ verbunden, aber es öffnet sich keine Seite</summary>
+<ul>
+<li>Im Browser <code>http://192.168.4.1</code> eingeben – mit <code>http://</code>, nicht <code>https://</code>. Oder den QR-Code auf dem Display scannen (Seite 2/2).</li>
+<li>VPN und iCloud Privat-Relay kurz ausschalten.</li>
+<li>Mobile Daten kurz ausschalten, damit das Handy nicht am Hotspot vorbei ins Internet geht.</li>
+<li>Am iPhone: beim Netz „Wien Transport“ auf das ⓘ tippen, „Dieses Netzwerk ignorieren“ wählen und neu verbinden.</li>
+</ul>
+</details>
+<details>
+<summary>Das WLAN „Wien Transport“ taucht nicht auf</summary>
+<ul>
+<li>Der Hotspot ist nur offen, wenn das Display „WLAN einrichten“ oder „Hotspot offen“ zeigt.</li>
+<li>Zeigt das Display Abfahrten oder den Startbildschirm, ist der Monitor bereits im WLAN. Dann die <a href="#einstellungen">Einstellungsseite</a> im Browser öffnen oder den <a href="#not-hotspot">Not-Hotspot</a> auslösen.</li>
+</ul>
+</details>
+<details>
+<summary>Nach dem Speichern kommt wieder der Hotspot, das Display zeigt „WLAN nicht erreichbar“</summary>
+<p>Der Monitor konnte sich nicht verbinden. Meist ist das Passwort falsch geschrieben. Noch einmal mit „Wien Transport“ verbinden, „Passwort anzeigen“ anhaken und das Passwort neu eintragen. Der Monitor funkt nur im 2,4-GHz-Band; ein reines 5-GHz-WLAN findet er nicht.</p>
+</details>
+<details>
+<summary>Mein WLAN steht nicht in der Liste</summary>
+<p>„Netze neu suchen“ antippen. Fehlt es weiterhin, steht der Monitor zu weit vom Router oder das WLAN läuft nur auf 5 GHz. Ein verstecktes WLAN kannst du von Hand in das Feld „WLAN-Name“ schreiben.</p>
+</details>
+
+<h3>Im Betrieb</h3>
+<details>
+<summary>Die Adresse mit <code>.local</code> lässt sich nicht öffnen</summary>
+<ul>
+<li>Stattdessen die IP vom Startbildschirm verwenden, z.&nbsp;B. <code>http://10.0.0.139</code>. Den Startbildschirm siehst du, wenn du den Monitor kurz aus- und einsteckst.</li>
+<li>Handy oder Computer müssen im selben WLAN sein wie der Monitor.</li>
+<li>In Gastnetzen dürfen Geräte oft nicht miteinander reden. Dann hilft nur ein anderes WLAN – über den <a href="#not-hotspot">Not-Hotspot</a> umstellen.</li>
+</ul>
+</details>
+<details>
+<summary>Das Display bleibt auf „Noch keine Config!“</summary>
+<p>Es fehlt die RBL-Nummer. Die angezeigte Adresse im Browser öffnen, RBL eintragen und speichern.</p>
+</details>
+<details>
+<summary>Es werden keine oder falsche Abfahrten angezeigt</summary>
+<ul>
+<li>RBL-Nummer prüfen: Jede Fahrtrichtung hat eine eigene.</li>
+<li>Linienfilter leeren. Ein Filter, der zu keiner Linie passt, blendet alles aus.</li>
+<li>Nachts oder bei Betriebsschluss gibt es schlicht keine Abfahrten.</li>
+</ul>
+</details>
+<details>
+<summary>Neuer Router oder neues WLAN-Passwort</summary>
+<p>Findet der Monitor sein WLAN 5 Minuten lang nicht, startet er neu und öffnet den Hotspot „Wien Transport“. Dort das neue WLAN eintragen wie bei der <a href="#einrichtung">ersten Einrichtung</a>. Solange das alte WLAN noch läuft, geht es bequemer über die <a href="#einstellungen">Einstellungsseite</a>.</p>
+</details>
+<details>
+<summary>Der Monitor startet zwischendurch neu</summary>
+<p>Alle drei Stunden ist das Absicht. Passiert es öfter, das Kabel und das Netzteil prüfen.</p>
+</details>
+
+<h3>Update</h3>
+<details>
+<summary>„Update fehlgeschlagen“</summary>
+<p>Die Meldung nennt den Grund. Meist wurde die falsche Datei gewählt – es muss <code>sketch.ino.bin</code> sein. Die bisherige Firmware bleibt in jedem Fall aktiv.</p>
+</details>
+<details>
+<summary>Nach dem Update steht bei „Installiert:“ wieder die alte Version</summary>
+<p>Die neue Firmware hat das WLAN nicht erreicht, deshalb ist der Monitor zur vorherigen zurückgekehrt. Das Update noch einmal versuchen, während das WLAN stabil läuft.</p>
+</details>
+</section>
+
+<section>
+<h2 id="versionen">8. Versionen</h2>
+<p>Diese Anleitung gilt für Firmware 1.0.0. Welche Version auf deinem Monitor läuft, steht auf der Einstellungsseite unter „Installiert:“.</p>
+
+<h3 id="v1.0.0">1.0.0 – 3. Dezember 2026</h3>
+<ul>
+<li>Firmware-Update über WLAN, mit automatischer Rückkehr zur vorherigen Version, falls die neue nicht ins WLAN kommt.</li>
+<li>Neue Einstellungsseite, die auch bei der Einrichtung über den Hotspot erscheint.</li>
+<li>Not-Hotspot durch dreimaliges kurzes Ein- und Ausstecken.</li>
+<li>Ein Startbildschirm mit der Adresse des Monitors; Hilfeseite mit QR-Code am Display.</li>
+<li>Werkseinstellungen über die Einstellungsseite.</li>
+</ul>
+</section>
+
+<footer>
+<a href="https://github.com/ru4ert/abfahrtsmonitor-anleitung/releases">Firmware-Downloads</a> &middot; <a href="https://3ddruckwien.at">3ddruckwien.at</a>
+</footer>
+
+</main>
+</body>
+</html>
