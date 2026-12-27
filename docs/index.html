@@ -49,7 +49,7 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 
 <header>
 <h1>Abfahrtsmonitor</h1>
-<p>Anleitung &amp; Fehlerbehebung &middot; Firmware 1.0.1</p>
+<p>Anleitung &amp; Fehlerbehebung &middot; Firmware 1.0.2</p>
 </header>
 
 <nav aria-label="Inhalt">
@@ -71,10 +71,11 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 
 <h3 id="wlan">Teil 1: Abfahrtsmonitor ins WLAN bringen</h3>
 <ol>
-<li><b>Abfahrtsmonitor einstecken.</b> Das Display zeigt zwei Schritte: links Schritt 1, rechts Schritt 2 mit einem QR-Code.
-<figure><img src="img/display-einrichtung.jpg" alt="Display mit Schritt 1, Handy mit dem WLAN Abfahrtsmonitor verbinden, und Schritt 2 mit QR-Code und der Adresse http://192.168.4.1" width="1100" height="499" loading="lazy"></figure></li>
-<li><b>Handy mit dem WLAN „Abfahrtsmonitor“ verbinden.</b> Es hat kein Passwort. Dass das Handy „kein Internet“ meldet, ist normal.</li>
-<li><b>Die Einrichtungsseite öffnet sich von selbst.</b> Wenn nicht: den QR-Code vom Display scannen oder im Browser <code>http://192.168.4.1</code> eingeben. Beides geht nur, solange das Handy mit „Abfahrtsmonitor“ verbunden ist.</li>
+<li><b>Abfahrtsmonitor einstecken.</b> Das Display zeigt „Schritt 1“ mit einem QR-Code.
+<figure><img src="img/display-einrichtung.jpg" alt="Display mit Schritt 1: QR-Code scannen oder ins WLAN Abfahrtsmonitor verbinden" width="1100" height="499" loading="lazy"></figure></li>
+<li><b>QR-Code mit der Handykamera scannen</b> und das WLAN „Abfahrtsmonitor“ bestätigen. Es geht auch von Hand: in den WLAN-Einstellungen des Handys „Abfahrtsmonitor“ auswählen. Das WLAN hat kein Passwort. Dass das Handy „kein Internet“ meldet, ist normal.</li>
+<li><b>Die Einrichtungsseite öffnet sich von selbst</b>, und das Display wechselt auf „Schritt 2“. Öffnet sich die Seite nicht: den QR-Code von Schritt 2 scannen oder im Browser <code>http://192.168.4.1</code> eingeben. Beides geht nur, solange das Handy mit „Abfahrtsmonitor“ verbunden ist.
+<figure><img src="img/display-einrichtung-2.jpg" alt="Display mit Schritt 2: WLAN eintragen, einem QR-Code für die Einrichtungsseite und der Adresse http://192.168.4.1" width="1100" height="499" loading="lazy"></figure></li>
 <li><b>WLAN auswählen.</b> Tipp dein WLAN in der Liste an und trag das Passwort ein.
 <figure class="phone"><img src="img/handy-einrichtung.png" alt="Einrichtungsseite am Handy mit dem Abschnitt WLAN" width="603" height="1311" loading="lazy"><figcaption>Unter dem Namensfeld stehen die WLANs in der Nähe – hier unkenntlich gemacht.</figcaption></figure></li>
 <li><b>„WLAN speichern“.</b> Der Abfahrtsmonitor startet neu und verbindet sich mit deinem WLAN. Der Hotspot verschwindet, dein Handy wechselt zurück in dein WLAN.</li>
@@ -82,10 +83,10 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 
 <h3 id="haltestelle">Teil 2: Haltestelle einstellen</h3>
 <ol>
-<li><b>Adresse vom Display öffnen.</b> Der Abfahrtsmonitor zeigt „Noch keine Config!“ und darunter seine Adresse. Tipp sie am Handy in den Browser.
-<figure><img src="img/display-keine-config.jpg" alt="Display mit Noch keine Config, der Adresse und dem Hinweis, die Haltestelle zu konfigurieren" width="1100" height="499" loading="lazy"></figure></li>
-<li><b>RBL-Nummer heraussuchen.</b> Jeder Bahnsteig und jede Fahrtrichtung hat bei den Wiener Linien eine eigene Nummer, die RBL. Du findest sie über den Link „RBL-Nummer suchen“ auf der Einstellungsseite oder direkt auf <a href="https://till.mabe.at/rbl/">till.mabe.at/rbl</a>.
-<figure class="phone"><img src="img/handy-rbl-suche.png" alt="RBL-Suche auf till.mabe.at mit Linie O, Station Bruno-Marek-Allee und der RBL-Nummer 3447" width="603" height="1311" loading="lazy"><figcaption>Linie und Station wählen, die RBL-Nummer steht darunter. (Seite: till.mabe.at)</figcaption></figure></li>
+<li><b>Einstellungsseite öffnen.</b> Der Abfahrtsmonitor zeigt „Noch keine Config!“ und einen QR-Code. Scann ihn mit dem Handy, oder tipp die Adresse, die daneben steht, in den Browser. Das Handy muss dafür wieder in deinem WLAN sein.
+<figure><img src="img/display-keine-config.jpg" alt="Display mit Noch keine Config, Haltestelle einstellen, einem QR-Code für die Einstellungsseite, der Adresse und der IP" width="1100" height="499" loading="lazy"></figure></li>
+<li><b>RBL-Nummer heraussuchen.</b> Jeder Bahnsteig und jede Fahrtrichtung hat bei den Wiener Linien eine eigene Nummer, die RBL. Du findest sie über den Link „RBL-Nummer suchen“ auf der Einstellungsseite oder direkt auf <a href="https://3ddruckwien.at/de/abfahrtsmonitor/#konfigurator">3ddruckwien.at</a>: Tipp dort auf „Deine Haltestelle finden“ und wähl Haltestelle, Linie und Richtung.
+<figure class="phone"><img src="img/handy-rbl-suche.png" alt="Haltestellensuche auf 3ddruckwien.at: Vorschau der Linie O an der Bruno-Marek-Allee, darunter die RBL-Nummer 3447 mit dem Knopf Kopieren" width="603" height="685" loading="lazy"><figcaption>Unter der Vorschau steht die RBL-Nummer. Mit „Kopieren“ nimmst du sie mit. (Seite: 3ddruckwien.at)</figcaption></figure></li>
 <li><b>RBL-Nummer eintragen und „Alle Einstellungen speichern“.</b> Nach dem Neustart zeigt der Abfahrtsmonitor die Abfahrten.
 <figure><img src="img/display-abfahrten.jpg" alt="Display mit zwei Abfahrten der Linie O Richtung Raxstrasse" width="1100" height="643" loading="lazy"><figcaption>Linie, Ziel und Minuten bis zur Abfahrt.</figcaption></figure></li>
 </ol>
@@ -98,7 +99,7 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 <ul>
 <li><b>abfahrtsmonitor-d13c.local</b> – diese Adresse tippst du in den Browser, um die Einstellungen zu öffnen.</li>
 <li><b>IP: 10.0.0.73</b> – führt zur selben Seite. Nimm sie, wenn die erste Adresse nicht aufgeht.</li>
-<li><b>Start in 4 s</b> – so lange dauert es noch bis zu den Abfahrten.</li>
+<li><b>Start in 7 s</b> – so lange dauert es noch bis zu den Abfahrten.</li>
 </ul>
 <p>Bei deinem Abfahrtsmonitor stehen dort andere Werte.</p>
 
@@ -141,10 +142,11 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 <ol>
 <li>Abfahrtsmonitor einstecken, warten bis der Startbildschirm erscheint, wieder ausstecken.</li>
 <li>Das noch zweimal wiederholen. Das Display zählt mit: „Kurzstart 2/3“, „Kurzstart 3/3“.</li>
-<li>Jetzt normal einstecken. Der Abfahrtsmonitor öffnet den Hotspot „Abfahrtsmonitor“ für 3 Minuten.</li>
+<li>Jetzt normal einstecken. Der Abfahrtsmonitor öffnet den Hotspot „Abfahrtsmonitor“. Am Display läuft unten die Zeit, zum Beispiel „Hotspot offen: 2:41“.
+<figure><img src="img/display-not-hotspot.jpg" alt="Display mit Schritt 1, dem QR-Code für das WLAN Abfahrtsmonitor und der Zeile Hotspot offen mit der restlichen Zeit" width="1100" height="586" loading="lazy"></figure></li>
 <li>Mit dem Handy verbinden und das WLAN neu einstellen – wie in <a href="#wlan">Teil 1 der Einrichtung</a>.</li>
 </ol>
-<p>Änderst du nichts, startet der Abfahrtsmonitor nach 3 Minuten normal mit dem gespeicherten WLAN.</p>
+<p>Die Zeit läuft nur, solange kein Handy mit dem Hotspot verbunden ist. Ist sie abgelaufen, startet der Abfahrtsmonitor wieder normal mit dem gespeicherten WLAN.</p>
 </section>
 
 <section>
@@ -160,7 +162,7 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 <details>
 <summary>Das Handy ist mit „Abfahrtsmonitor“ verbunden, aber es öffnet sich keine Seite</summary>
 <ul>
-<li>Im Browser <code>http://192.168.4.1</code> eingeben – mit <code>http://</code>, nicht <code>https://</code>. Oder den QR-Code auf dem Display scannen.</li>
+<li>Im Browser <code>http://192.168.4.1</code> eingeben – mit <code>http://</code>, nicht <code>https://</code>. Oder den QR-Code von „Schritt 2“ auf dem Display scannen.</li>
 <li>VPN und iCloud Privat-Relay kurz ausschalten.</li>
 <li>Mobile Daten kurz ausschalten, damit das Handy nicht am Hotspot vorbei ins Internet geht.</li>
 <li>Am iPhone: beim Netz „Abfahrtsmonitor“ auf das ⓘ tippen, „Dieses Netzwerk ignorieren“ wählen und neu verbinden.</li>
@@ -169,7 +171,7 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 <details>
 <summary>Das WLAN „Abfahrtsmonitor“ taucht nicht auf</summary>
 <ul>
-<li>Der Hotspot ist nur offen, solange das Display „Schritt 1“ und „Schritt 2“ zeigt.</li>
+<li>Der Hotspot ist nur offen, solange das Display „Schritt 1“ oder „Schritt 2“ zeigt.</li>
 <li>Zeigt das Display Abfahrten oder den Startbildschirm, ist der Abfahrtsmonitor bereits im WLAN. Dann die <a href="#einstellungen">Einstellungsseite</a> im Browser öffnen oder den <a href="#not-hotspot">Not-Hotspot</a> auslösen.</li>
 </ul>
 </details>
@@ -225,7 +227,16 @@ footer{margin:22px 0 10px;text-align:center;font-size:14px;color:var(--mut)}
 
 <section>
 <h2 id="versionen">8. Versionen</h2>
-<p>Diese Anleitung gilt für Firmware 1.0.1. Welche Version auf deinem Abfahrtsmonitor läuft, steht auf der Einstellungsseite unter „Installiert:“.</p>
+<p>Diese Anleitung gilt für Firmware 1.0.2. Welche Version auf deinem Abfahrtsmonitor läuft, steht auf der Einstellungsseite unter „Installiert:“.</p>
+
+<h3 id="v1.0.2">1.0.2 – 27. Dezember 2026</h3>
+<ul>
+<li>Einrichtung mit QR-Code: Schritt 1 am Display zeigt einen Code, der das Handy direkt ins WLAN „Abfahrtsmonitor“ bringt. Sobald das Handy verbunden ist, wechselt das Display auf Schritt 2.</li>
+<li>„Noch keine Config!“ zeigt einen QR-Code, der die Einstellungsseite öffnet.</li>
+<li>Not-Hotspot: Am Display läuft die Zeit mit, bis der Hotspot wieder schließt.</li>
+<li>Die Texte am Display haben etwas Abstand zum Rand.</li>
+<li>„RBL-Nummer suchen“ auf der Einstellungsseite öffnet jetzt die Haltestellensuche auf 3ddruckwien.at.</li>
+</ul>
 
 <h3 id="v1.0.1">1.0.1 – 14. Dezember 2026</h3>
 <ul>
